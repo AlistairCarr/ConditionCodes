@@ -1,0 +1,89 @@
+# Cambridge Multimorbidity Score (CMS) condition codelist
+
+A codelist of 20 long-term conditions included in the Cambridge
+Multimorbidity Score (CMS), with phenotype names and HDRUK Phenotype
+Library URLs for each condition. Use with
+[`fetch_codes`](https://alistaircarr.github.io/ConditionCodes/reference/fetch_codes.md)
+to download the associated diagnostic codes.
+
+## Usage
+
+``` r
+CMS
+```
+
+## Format
+
+A data frame with one row per phenotype containing:
+
+- Condition_category:
+
+  Character. The condition category name (e.g. `"Hypertension"`,
+  `"Heart failure"`).
+
+- Dx:
+
+  Character. Short condition abbreviation used as a variable name suffix
+  in
+  [`measure_outcome`](https://alistaircarr.github.io/ConditionCodes/reference/measure_outcome.md)
+  output (e.g. `"HTN"`, `"hf"`).
+
+- Physical_mental:
+
+  Character. Whether the condition is a physical (`"physical"`) or
+  mental health (`"mental"`) condition. Used by
+  `mm_type = "physical_mental"` in
+  [`measure_outcome`](https://alistaircarr.github.io/ConditionCodes/reference/measure_outcome.md).
+
+- Body_system:
+
+  Character. The body system the condition belongs to (e.g.
+  `"circulatory"`, `"respiratory"`). Used by `mm_type = "complex"` in
+  [`measure_outcome`](https://alistaircarr.github.io/ConditionCodes/reference/measure_outcome.md).
+
+- Phenotype_collection:
+
+  Character. The phenotype collection (e.g. `"CALIBER"`).
+
+- phenotype_name:
+
+  Character. The phenotype name as listed in the HDRUK Phenotype
+  Library.
+
+- Code_list_source:
+
+  Character. URL of the phenotype page on the HDRUK Phenotype Library.
+  Used by
+  [`fetch_codes`](https://alistaircarr.github.io/ConditionCodes/reference/fetch_codes.md)
+  to download codes.
+
+## Source
+
+HDRUK Phenotype Library <https://phenotypes.healthdatagateway.org>
+
+## Details
+
+Phenotypes are sourced only using CALIBER phenotypes. The codelist can
+be edited to include alternative phenotypes from the HDRUK Phenotype
+Library. No CALIBER phenotypes were available for painful conditions or
+chronic constipation. Body system categorisations follow Head et al.
+(2021).
+
+The following classification decisions were made:
+
+- Dementia is classified as a **mental** health condition, though it
+  could alternatively be considered neurological.
+
+- Alcohol problems is classified as a **mental** health condition.
+
+- Painful conditions is classified under the **neurological** body
+  system, though a musculoskeletal classification could also be
+  justified.
+
+## References
+
+Head A, Clegg A, Reeves D, et al. (2021). Stratification of patients
+with multimorbidity by immune function: development and validation of a
+Cambridge Multimorbidity Score. *The Lancet Regional Health - Europe*,
+8.
+[doi:10.1016/j.lanepe.2021.100146](https://doi.org/10.1016/j.lanepe.2021.100146)
