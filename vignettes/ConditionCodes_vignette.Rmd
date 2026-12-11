@@ -44,7 +44,7 @@ includes several built-in codelists that are already formatted correctly:
 
 | Codelist | Description |
 |---|---|
-| `ConditionCodes::CMS` | 20-condition Comprehensive Multimorbidity Score |
+| `ConditionCodes::CMS` | 20-condition Cambridge Multimorbidity Score |
 | `ConditionCodes::cardiometabolic` | Cardiometabolic conditions only |
 | `ConditionCodes::mental_health` | Mental health conditions |
 
@@ -316,3 +316,10 @@ outcome_phenotypes <- measure_outcome(
   and `coding_systems = "three_char_ICD10"` in `measure_outcome()`.
 - You can use any codelist — it doesn't have to come from the built-in codelists.
   Any data frame with the required columns will work.
+  
+## References
+
+Payne RA, Mendonca SC, Elliott MN, Saunders CL, Edwards DA, Marshall M,
+Roland M (2020). Development and validation of the Cambridge Multimorbidity
+Score. *CMAJ*, 192(5), E107–E114.
+<https://doi.org/10.1503/cmaj.190757>

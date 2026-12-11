@@ -19,8 +19,8 @@ inpatient records, \code{"30"} = primary care records).}
 }
 }
 \source{
-Synthetic dataset generated for demonstration purposes, modelled on
-UK Biobank data structure \url{https://biobank.ndph.ox.ac.uk/synthetic_dataset/}
+Synthetic dataset generated for demonstration purposes, created from the
+UK Biobank synthetic datasets \url{https://biobank.ndph.ox.ac.uk/synthetic_dataset/}
 }
 \usage{
 ukb_synthetic

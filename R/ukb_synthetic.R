@@ -25,6 +25,6 @@
 #' \code{coding_systems = "three_char_ICD10"} in \code{\link{measure_outcome}}
 #' when working with this dataset or real UK Biobank data.
 #'
-#' @source Synthetic dataset generated for demonstration purposes, modelled on
-#'   UK Biobank data structure \url{https://biobank.ndph.ox.ac.uk/synthetic_dataset/}
+#' @source Synthetic dataset generated for demonstration purposes, created from the
+#'   UK Biobank synthetic datasets \url{https://biobank.ndph.ox.ac.uk/synthetic_dataset/}
 "ukb_synthetic"
