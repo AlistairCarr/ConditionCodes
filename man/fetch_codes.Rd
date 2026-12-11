@@ -82,3 +82,13 @@ CMS_with_codes <- readRDS("CMS_with_codes.rds")
 }
 
 }
+\references{
+Thayer DS, Mumtaz S, Elmessary MA, et al. (2024). Creating a next-generation
+phenotype library: the health data research UK Phenotype Library.
+\emph{JAMIA Open}, 7. \doi{10.1093/jamiaopen/ooae049}
+
+Denaxas S, Gonzalez-Izquierdo A, Direk K, et al. (2019). UK phenomics
+platform for developing and validating electronic health record phenotypes:
+CALIBER. \emph{Journal of the American Medical Informatics Association},
+26, 1545--1559. \doi{10.1093/jamia/ocz105}
+}

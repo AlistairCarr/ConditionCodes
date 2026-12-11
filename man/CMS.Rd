@@ -58,6 +58,11 @@ Roland M (2020). Development and validation of the Cambridge Multimorbidity
 Score. \emph{CMAJ}, 192(5), E107--E114.
 \doi{10.1503/cmaj.190757}
 
+Denaxas S, Gonzalez-Izquierdo A, Direk K, et al. (2019). UK phenomics
+platform for developing and validating electronic health record phenotypes:
+CALIBER. \emph{Journal of the American Medical Informatics Association},
+26, 1545--1559. \doi{10.1093/jamia/ocz105}
+
 Head A, Fleming K, Kypridemos C, Schofield P, Pearson-Stuttard J,
 O'Flaherty M (2021). Inequalities in incident and prevalent multimorbidity
 in England, 2004--19: a population-based, descriptive study.
