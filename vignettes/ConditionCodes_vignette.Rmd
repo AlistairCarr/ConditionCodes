@@ -148,9 +148,6 @@ but defines multimorbidity differently and adds different contributing condition
 A patient is defined as multimorbid if they have been diagnosed with at least
 `condition_threshold` conditions. The default threshold is 2.
 
-This is the most widely used definition and matches commonly cited epidemiological
-definitions such as the [Barnett et al. (2012)](https://doi.org/10.1016/S0140-6736(12)60240-2)
-definition of two or more long-term conditions.
 
 ```{r simple}
 outcome_CMS <- measure_outcome(
@@ -190,9 +187,7 @@ Ranked columns showing each condition in order of diagnosis date — `inci.first
 ### `mm_type = "physical_mental"`
 
 A patient is defined as multimorbid if they have at least **one physical health
-condition** AND at least **one mental health condition**. This definition recognises
-the importance of physical-mental comorbidity and is used in frameworks such as
-[Naylor et al. (2016)](https://www.kingsfund.org.uk/publications/bringing-together-mental-physical-health).
+condition** AND at least **one mental health condition**. 
 
 This requires a `Physical_mental` column in your condition list with values `"physical"`
 or `"mental"` for each condition.
@@ -220,10 +215,7 @@ mental diagnosis — i.e. the point at which both criteria are simultaneously me
 ### `mm_type = "complex"`
 
 A patient is defined as having complex multimorbidity if they have at least
-**three conditions** from at least **three different body systems**. This definition
-captures the breadth of disease burden across multiple organ systems, and corresponds
-to the [Harrison et al. (2014)](https://doi.org/10.1371/journal.pone.0102143)
-definition of complex multimorbidity.
+**three conditions** from at least **three different body systems**. 
 
 This requires a `Body_system` column in your condition list (e.g. `"circulatory"`,
 `"respiratory"`, `"mental"`).
