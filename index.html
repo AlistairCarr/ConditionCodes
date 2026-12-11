@@ -121,6 +121,9 @@
 <div class="section level3">
 <h3 id="step-2-measure-multimorbidity">Step 2: Measure multimorbidity<a class="anchor" aria-label="anchor" href="#step-2-measure-multimorbidity"></a>
 </h3>
+<div class="section level4">
+<h4 id="simple-multimorbidity">Simple multimorbidity<a class="anchor" aria-label="anchor" href="#simple-multimorbidity"></a>
+</h4>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu">ConditionCodes</span><span class="fu">::</span><span class="va"><a href="reference/ukb_synthetic.html">ukb_synthetic</a></span></span>
 <span></span>
@@ -145,9 +148,9 @@
 <li>Contributing condition columns showing which conditions defined MM</li>
 </ul>
 </div>
-<div class="section level3">
-<h3 id="physical-mental-multimorbidity">Physical-mental multimorbidity<a class="anchor" aria-label="anchor" href="#physical-mental-multimorbidity"></a>
-</h3>
+<div class="section level4">
+<h4 id="physical-mental-multimorbidity">Physical-mental multimorbidity<a class="anchor" aria-label="anchor" href="#physical-mental-multimorbidity"></a>
+</h4>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">outcome_pm</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/measure_outcome.html">measure_outcome</a></span><span class="op">(</span></span>
 <span>  data            <span class="op">=</span> <span class="va">data</span>,</span>
@@ -158,9 +161,9 @@
 <span>  patient_ID      <span class="op">=</span> <span class="st">"eid"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
-<div class="section level3">
-<h3 id="complex-multimorbidity">Complex multimorbidity<a class="anchor" aria-label="anchor" href="#complex-multimorbidity"></a>
-</h3>
+<div class="section level4">
+<h4 id="complex-multimorbidity">Complex multimorbidity<a class="anchor" aria-label="anchor" href="#complex-multimorbidity"></a>
+</h4>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">outcome_complex</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/measure_outcome.html">measure_outcome</a></span><span class="op">(</span></span>
 <span>  data            <span class="op">=</span> <span class="va">data</span>,</span>
@@ -171,12 +174,13 @@
 <span>  patient_ID      <span class="op">=</span> <span class="st">"eid"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
-<div class="section level3">
-<h3 id="combining-multiple-outcomes">Combining multiple outcomes<a class="anchor" aria-label="anchor" href="#combining-multiple-outcomes"></a>
-</h3>
+<div class="section level4">
+<h4 id="combining-multiple-outcomes">Combining multiple outcomes<a class="anchor" aria-label="anchor" href="#combining-multiple-outcomes"></a>
+</h4>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">outcomes</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="va">outcome</span>, <span class="va">outcome_pm</span>,      by <span class="op">=</span> <span class="st">"eid"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>            <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="va">outcome_complex</span>,           by <span class="op">=</span> <span class="st">"eid"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="va">outcomes</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="va">outcome</span>,   <span class="va">outcome_pm</span>,      by <span class="op">=</span> <span class="st">"eid"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>            <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="va">outcome_complex</span>,             by <span class="op">=</span> <span class="st">"eid"</span><span class="op">)</span></span></code></pre></div>
+</div>
 </div>
 </div>
 <div class="section level2">
@@ -208,12 +212,50 @@
 <td><code>mental_health</code></td>
 <td>Mental health conditions codelist</td>
 </tr>
+</tbody>
+</table>
+</div>
+<div class="section level2">
+<h2 id="synthetic-uk-biobank-data">Synthetic UK Biobank data<a class="anchor" aria-label="anchor" href="#synthetic-uk-biobank-data"></a>
+</h2>
+<p>The package includes a synthetic dataset (<code>ukb_synthetic</code>) for testing and demonstration, modelled on the long-format diagnostic code data available in UK Biobank. It contains synthetic patient records with three-character ICD-10 codes, diagnosis dates and data sources.</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu">ConditionCodes</span><span class="fu">::</span><span class="va"><a href="reference/ukb_synthetic.html">ukb_synthetic</a></span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">data</span><span class="op">)</span></span></code></pre></div>
+<p>The dataset has the following columns:</p>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr>
+<th>Column</th>
+<th>Description</th>
+</tr></thead>
+<tbody>
 <tr>
-<td><code>ukb_synthetic</code></td>
-<td>Synthetic UK Biobank data for testing</td>
+<td><code>eid</code></td>
+<td>Unique patient identifier</td>
+</tr>
+<tr>
+<td><code>diagnostic_code</code></td>
+<td>Three-character ICD-10 code (e.g. <code>"I50"</code>)</td>
+</tr>
+<tr>
+<td><code>code_type</code></td>
+<td>Coding system (<code>"three_char_ICD10"</code>)</td>
+</tr>
+<tr>
+<td><code>first.dx.date</code></td>
+<td>Date of first diagnosis with this code</td>
+</tr>
+<tr>
+<td><code>first.dx.source</code></td>
+<td>Data source (e.g. <code>"40"</code> = hospital inpatient, <code>"30"</code> = primary care)</td>
 </tr>
 </tbody>
 </table>
+<p>This dataset is in the long format required by <code><a href="reference/measure_outcome.html">measure_outcome()</a></code> and can be used to test the package functions before applying them to real data. It is modelled on the <a href="https://biobank.ndph.ox.ac.uk/synthetic_dataset/" class="external-link">UK Biobank Synthetic Dataset</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="documentation">Documentation<a class="anchor" aria-label="anchor" href="#documentation"></a>
@@ -242,7 +284,9 @@
 <div class="section level2">
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
-<p>Head A, Clegg A, Reeves D, et al. (2021). Stratification of patients with multimorbidity by immune function: development and validation of a Cambridge Multimorbidity Score. <em>The Lancet Regional Health - Europe</em>, 8. <a href="https://doi.org/10.1016/j.lanepe.2021.100146" class="external-link uri">https://doi.org/10.1016/j.lanepe.2021.100146</a></p>
+<p>Payne RA, Mendonca SC, Elliott MN, Saunders CL, Edwards DA, Marshall M, Roland M (2020). Development and validation of the Cambridge Multimorbidity Score. <em>CMAJ</em>, 192(5), E107–E114. <a href="https://doi.org/10.1503/cmaj.190757" class="external-link uri">https://doi.org/10.1503/cmaj.190757</a></p>
+<p>Head A, Fleming K, Kypridemos C, Schofield P, Pearson-Stuttard J, O’Flaherty M (2021). Inequalities in incident and prevalent multimorbidity in England, 2004–19: a population-based, descriptive study. <em>The Lancet Healthy Longevity</em>, 2(8), e489–e497. <a href="https://doi.org/10.1016/S2666-7568(21)00146-X" class="external-link uri">https://doi.org/10.1016/S2666-7568(21)00146-X</a></p>
+<p>UK Biobank (2023). UK Biobank Synthetic Dataset. <a href="https://biobank.ndph.ox.ac.uk/synthetic_dataset/" class="external-link uri">https://biobank.ndph.ox.ac.uk/synthetic_dataset/</a></p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">
