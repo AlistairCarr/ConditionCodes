@@ -8,7 +8,7 @@
 #' @importFrom stats na.omit setNames
 #' @importFrom dplyr mutate filter select left_join group_by arrange slice distinct
 #'   summarise across any_of contains starts_with c_across everything if_else
-#'   relocate all_of rename_with case_when n_distinct ungroup slice_min
+#'   relocate all_of rename_with case_when n_distinct ungroup slice_min where
 #' @importFrom stringr str_replace str_trim str_detect str_split str_replace_all
 #'   str_ends str_remove
 #' @importFrom tidyr pivot_longer pivot_wider replace_na
@@ -76,33 +76,86 @@
 #'
 #' @examples
 #' \dontrun{
-#' # Simple multimorbidity (2+ conditions)
-#' result <- measure_outcome(
-#'   data            = health_data,
-#'   condition_list  = CMS_codelist,
-#'   mm_outcome_name = "CMS",
-#'   mm_type         = "simple",
+#' # Load synthetic data and codelist included with the package
+#' data           <- ConditionCodes::ukb_synthetic
+#' CMS_with_codes <- ConditionCodes::CMS_with_codes
+#'
+#' # ── Simple multimorbidity (2+ conditions) ────────────────────────────────
+#' outcome_CMS <- measure_outcome(
+#'   data                = data,
+#'   condition_list      = CMS_with_codes,
+#'   mm_outcome_name     = "CMS",
+#'   mm_type             = "simple",
 #'   condition_threshold = 2,
-#'   patient_ID      = "eid"
+#'   coding_systems      = "three_char_ICD10",
+#'   patient_ID          = "eid"
 #' )
 #'
-#' # Physical-mental multimorbidity
-#' result <- measure_outcome(
-#'   data            = health_data,
-#'   condition_list  = CMS_codelist,
-#'   mm_outcome_name = "phys_ment_MM",
+#' # ── Compact output — hide individual condition columns ────────────────────
+#' # Useful when combining multiple MM outcomes into one dataset
+#' outcome_compact <- measure_outcome(
+#'   data                    = data,
+#'   condition_list          = CMS_with_codes,
+#'   mm_outcome_name         = "CMS",
+#'   mm_type                 = "simple",
+#'   condition_threshold     = 2,
+#'   coding_systems          = "three_char_ICD10",
+#'   patient_ID              = "eid",
+#'   contributing_conditions = TRUE,   # keep contributing condition columns
+#'   condition_diagnoses     = FALSE,  # hide inci.* columns for every condition
+#'   condition_count         = FALSE   # hide total condition count
+#' )
+#'
+#' # ── Higher threshold — 4+ conditions ─────────────────────────────────────
+#' outcome_4plus <- measure_outcome(
+#'   data                    = data,
+#'   condition_list          = CMS_with_codes,
+#'   mm_outcome_name         = "CMS4plus",
+#'   mm_type                 = "simple",
+#'   condition_threshold     = 4,
+#'   coding_systems          = "three_char_ICD10",
+#'   patient_ID              = "eid",
+#'   contributing_conditions = TRUE,
+#'   condition_diagnoses     = FALSE,
+#'   condition_count         = FALSE
+#' )
+#'
+#' # ── By phenotype — one column per phenotype rather than condition ─────────
+#' outcome_phenotype <- measure_outcome(
+#'   data                = data,
+#'   condition_list      = CMS_with_codes,
+#'   mm_outcome_name     = "CMS",
+#'   mm_type             = "simple",
+#'   condition_threshold = 2,
+#'   coding_systems      = "three_char_ICD10",
+#'   patient_ID          = "eid",
+#'   by_phenotype        = TRUE
+#' )
+#'
+#' # ── Physical-mental multimorbidity ────────────────────────────────────────
+#' # Requires Physical_mental column in condition_list
+#' outcome_phys_ment <- measure_outcome(
+#'   data            = data,
+#'   condition_list  = CMS_with_codes,
+#'   mm_outcome_name = "physical_mental",
 #'   mm_type         = "physical_mental",
+#'   coding_systems  = "three_char_ICD10",
 #'   patient_ID      = "eid"
 #' )
 #'
-#' # Complex multimorbidity (3+ conditions, 3+ body systems)
-#' result <- measure_outcome(
-#'   data            = health_data,
-#'   condition_list  = CMS_codelist,
-#'   mm_outcome_name = "complex_MM",
+#' # ── Complex multimorbidity (3+ conditions, 3+ body systems) ──────────────
+#' # Requires Body_system column in condition_list
+#' outcome_complex <- measure_outcome(
+#'   data            = data,
+#'   condition_list  = CMS_with_codes,
+#'   mm_outcome_name = "complex",
 #'   mm_type         = "complex",
+#'   coding_systems  = "three_char_ICD10",
 #'   patient_ID      = "eid"
 #' )
+#'
+#' # ── Combining multiple MM outcomes ────────────────────────────────────────
+#' outcomes_combined <- dplyr::left_join(outcome_CMS, outcome_phys_ment, by = "eid")
 #' }
 #'
 #' @export

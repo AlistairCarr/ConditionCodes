@@ -1,4 +1,4 @@
-#' A dataset of Cambridge Multimorbidity Score condition phenotypes with codes obtained using the go_fetch function
+#' A CMS Condition Codelist with Diagnostic Codes
 #'
 #' Body system categorisations based on: Head et al: https://www.sciencedirect.com/science/article/pii/S266675682100146X?via%3Dihub
 #'
@@ -6,4 +6,4 @@
 #' No CALIBER phenotypes were availabile for painful conditions or chronic constipation
 #'
 #' @source \url{https://phenotypes.healthdatagateway.org}
-"CMS"
+"CMS_with_codes"

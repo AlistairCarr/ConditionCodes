@@ -2,7 +2,7 @@
 % Please edit documentation in R/fetch_codes.R
 \name{fetch_codes}
 \alias{fetch_codes}
-\title{A function to fetch codelists from the HDRUK Library}
+\title{Fetch diagnostic codelists from the HDRUK Phenotype Library}
 \usage{
 fetch_codes(
   x,
@@ -12,14 +12,73 @@ fetch_codes(
 )
 }
 \arguments{
-\item{x}{Dataset consisting of phenotype names, as written in the HDRUK Library, and the URL for each phenotype.Condition categories can consist of multiple phenotypes, but each phenotype must be on a seperate row.}
+\item{x}{A data frame with one row per phenotype. Must contain at minimum:
+\itemize{
+\item \code{phenotype_name} — the phenotype name as listed in the HDRUK Library
+\item \code{Code_list_source} — the URL of the phenotype page on the HDRUK Library.
+Rows with \code{NA} in this column are skipped.
+}
+Built-in codelists (\code{ConditionCodes::CMS}, \code{ConditionCodes::cardiometabolic},
+\code{ConditionCodes::mental_health}) are already in the correct format.}
 
-\item{wide_format}{If set to TRUE, Wide format output table created with codes of the same coding system included as a list object. If FALSE, a long-form list is created which may be useful for data dictionaries.Default is TRUE.}
+\item{wide_format}{Logical. If \code{TRUE} (default), returns one row per phenotype
+with codes from each coding system in separate list columns (e.g. \code{ICD10 codes},
+\code{Read codes v2}). If \code{FALSE}, returns a long-format table with one row
+per diagnostic code — useful for inspecting individual codes or creating data dictionaries.}
 
-\item{collapse_phenotypes}{If set to TRUE, collapses all condition phenotypes that contribute to a condition category into one row. Default is FALSE.}
+\item{collapse_phenotypes}{Logical. If \code{TRUE}, collapses all phenotypes belonging
+to the same condition category (\code{Dx}) into a single row, with codes combined and
+deduplicated. If \code{FALSE} (default), one row per phenotype is returned. Only
+applies when \code{wide_format = TRUE}.}
 
-\item{three_char_ICD10}{If set to TRUE, a three character ICD10 variable is created. Useful for compatability with Biobank diagnostic codes. Default is FALSE.}
+\item{three_char_ICD10}{Logical. If \code{TRUE}, adds a \code{three_char_ICD10} column
+containing the first three characters of each ICD-10 code (e.g. \code{"I50.1"} becomes
+\code{"I50"}). Required for compatibility with UK Biobank diagnostic data, which uses
+three-character ICD-10 codes. Default is \code{FALSE}.}
+}
+\value{
+A data frame joining the original codelist with the downloaded diagnostic codes.
+When \code{wide_format = TRUE}, each coding system appears as a separate list column.
+When \code{wide_format = FALSE}, the table is in long format with one row per code.
+If \code{three_char_ICD10 = TRUE}, a \code{three_char_ICD10} column is added.
 }
 \description{
-This function allows you to create a table of diagnostic codes associated with condition phenotypes created in the HDRUK Library
+Downloads diagnostic codes for each phenotype in your condition list from the
+HDRUK Phenotype Library (\url{https://phenotypes.healthdatagateway.org}) and
+joins them to your codelist. Requires an internet connection.
+}
+\details{
+The HDRUK server can be slow or temporarily unavailable. If downloads time out,
+try at a different time or increase the timeout before calling the function:
+\code{options(timeout = 1200)}. The function automatically sets a 10-minute
+timeout internally, restoring your original setting afterwards.
+}
+\examples{
+\dontrun{
+# Load a built-in codelist
+CMS_codelist <- ConditionCodes::CMS
+
+# ── Basic usage — wide format, one row per phenotype ─────────────────────
+CMS_with_codes <- fetch_codes(CMS_codelist)
+
+# ── With three-character ICD-10 codes (required for UK Biobank data) ─────
+CMS_with_codes <- fetch_codes(CMS_codelist, three_char_ICD10 = TRUE)
+
+# ── Collapsed — one row per condition category ────────────────────────────
+# Combines all phenotypes per condition into a single deduplicated code list
+CMS_collapsed <- fetch_codes(CMS_codelist,
+                             collapse_phenotypes = TRUE,
+                             three_char_ICD10    = TRUE)
+
+# ── Long format — one row per diagnostic code ─────────────────────────────
+# Useful for creating data dictionaries or inspecting individual codes
+mental_health_long <- fetch_codes(ConditionCodes::mental_health,
+                                  wide_format = FALSE)
+
+# ── Save locally to avoid re-downloading ─────────────────────────────────
+# The HDRUK server can be slow — save once and reload as needed
+saveRDS(CMS_with_codes, "CMS_with_codes.rds")
+CMS_with_codes <- readRDS("CMS_with_codes.rds")
+}
+
 }
