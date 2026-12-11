@@ -1,10 +1,50 @@
-#' A dataset of Cambridge Multimorbidity Score condition phenotypes
+#' Cambridge Multimorbidity Score (CMS) condition codelist
 #'
-#' Body system categorisations based on: Head et al: https://www.sciencedirect.com/science/article/pii/S266675682100146X?via%3Dihub
+#' A codelist of 20 long-term conditions included in the Cambridge Multimorbidity
+#' Score (CMS), with phenotype names and HDRUK Phenotype Library URLs for each
+#' condition. Use with \code{\link{fetch_codes}} to download the associated
+#' diagnostic codes.
 #'
-#' A data frame containing CALIBER phenotype names and HDRUK Library URLs.
-#' No CALIBER phenotypes were availabile for painful conditions or chronic constipation
-#' Dementia was coded as a neurological condition, could be considered mental health. Alcohol problems coded as a mental health condition and painful conditions as neurological (could be MSK)
+#' @format A data frame with one row per phenotype containing:
+#' \describe{
+#'   \item{Condition_category}{Character. The condition category name
+#'     (e.g. \code{"Hypertension"}, \code{"Heart failure"}).}
+#'   \item{Dx}{Character. Short condition abbreviation used as a variable name
+#'     suffix in \code{\link{measure_outcome}} output (e.g. \code{"HTN"}, \code{"hf"}).}
+#'   \item{Physical_mental}{Character. Whether the condition is a physical
+#'     (\code{"physical"}) or mental health (\code{"mental"}) condition.
+#'     Used by \code{mm_type = "physical_mental"} in \code{\link{measure_outcome}}.}
+#'   \item{Body_system}{Character. The body system the condition belongs to
+#'     (e.g. \code{"circulatory"}, \code{"respiratory"}).
+#'     Used by \code{mm_type = "complex"} in \code{\link{measure_outcome}}.}
+#'  \item{Phenotype_collection}{Character. The phenotype collection
+#'     (e.g. \code{"CALIBER"}).}
+#'   \item{phenotype_name}{Character. The phenotype name as listed in the
+#'     HDRUK Phenotype Library.}
+#'   \item{Code_list_source}{Character. URL of the phenotype page on the HDRUK
+#'     Phenotype Library. Used by \code{\link{fetch_codes}} to download codes.}
+#' }
 #'
-#' @source \url{https://phenotypes.healthdatagateway.org}
+#' @details
+#' Phenotypes are sourced only using CALIBER phenotypes. The codelist can be
+#' edited to include alternative phenotypes from the HDRUK Phenotype Library.
+#' No CALIBER phenotypes were available for painful conditions or chronic
+#' constipation. Body system categorisations follow Head et al. (2021).
+#'
+#' The following classification decisions were made:
+#' \itemize{
+#'   \item Dementia is classified as a \strong{mental} health condition, though it
+#'     could alternatively be considered neurological.
+#'   \item Alcohol problems is classified as a \strong{mental} health condition.
+#'   \item Painful conditions is classified under the \strong{neurological} body
+#'     system, though a musculoskeletal classification could also be justified.
+#' }
+#'
+#' @references
+#' Head A, Clegg A, Reeves D, et al. (2021). Stratification of patients with
+#' multimorbidity by immune function: development and validation of a Cambridge
+#' Multimorbidity Score. \emph{The Lancet Regional Health - Europe}, 8.
+#' \doi{10.1016/j.lanepe.2021.100146}
+#'
+#' @source HDRUK Phenotype Library \url{https://phenotypes.healthdatagateway.org}
 "CMS"

@@ -17,3 +17,5 @@ inst/ukb_synthetic.rds
 inst/ukb_datafields.rds
 inst/CMS_codelist_without_codes.xlsx
 inst/CMSv2.xlsx
+/doc/
+/Meta/

@@ -3,17 +3,39 @@
 \docType{data}
 \name{ukb_synthetic}
 \alias{ukb_synthetic}
-\title{A dataset of synthetic Biobank data}
+\title{Synthetic UK Biobank data}
 \format{
-An object of class \code{tbl_df} (inherits from \code{tbl}, \code{data.frame}) with 9686 rows and 5 columns.
+A data frame with the following columns:
+\describe{
+\item{eid}{Integer. Unique patient identifier.}
+\item{diagnostic_code}{Character. Three-character ICD-10 diagnostic code
+(e.g. \code{"I50"} for heart failure).}
+\item{code_type}{Character. The coding system the diagnostic code belongs to
+(e.g. \code{"three_char_ICD10"}).}
+\item{first.dx.date}{Date. Date of first recorded diagnosis with this code.}
+\item{first.dx.source}{Character. Data source of the diagnosis. Numeric
+codes correspond to UK Biobank data fields (e.g. \code{"40"} = hospital
+inpatient records, \code{"30"} = primary care records).}
+}
 }
 \source{
-\url{https://biobank.ndph.ox.ac.uk/synthetic_dataset/}
+Synthetic dataset generated for demonstration purposes, modelled on
+UK Biobank data structure \url{https://biobank.ndph.ox.ac.uk/synthetic_dataset/}
 }
 \usage{
 ukb_synthetic
 }
 \description{
-A dataframe of synthetic UK Biobank data. Data is in long form with a list of conditions diagnosed for each individual, including the date of diagnosis and diagnosis source. Only three character ICD10 diagnostic codes available in this dataset.
+A synthetic dataset mimicking the long-format diagnostic code data available
+in UK Biobank. Each row represents a single diagnostic code recorded for a
+patient, including the date of first diagnosis and the data source. This
+dataset is provided for testing and demonstration purposes only.
+}
+\details{
+This dataset is in the long format required by \code{\link{measure_outcome}},
+with one row per diagnostic code per patient. Only three-character ICD-10
+codes are included, consistent with UK Biobank's coding scheme. Use
+\code{coding_systems = "three_char_ICD10"} in \code{\link{measure_outcome}}
+when working with this dataset or real UK Biobank data.
 }
 \keyword{datasets}

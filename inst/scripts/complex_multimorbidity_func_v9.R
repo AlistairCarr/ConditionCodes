@@ -567,3 +567,22 @@ measure_outcome2 <- function(data,
   return(out)
 
 }
+
+remove.packages("ConditionCodes")
+# .rs.restartR()
+remotes::install_github("AlistairCarr/ConditionCodes", force = TRUE)
+library(ConditionCodes)
+
+codelistCMS <- ConditionCodes::CMS_with_codes
+
+CMS_no_codes <- CMS
+
+CMS2 <- fetch_codes(CMS_no_codes)
+
+?fetch_codes
+
+?measure_outcome
+
+?ConditionCodes
+
+vignette("ConditionCodes_vignette", package = "ConditionCodes")
