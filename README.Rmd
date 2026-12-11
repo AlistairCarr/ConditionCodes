@@ -16,22 +16,26 @@ knitr::opts_chunk$set(
 
 ## Overview
 
-**ConditionCodes** is an R package for measuring multimorbidity outcomes in
-electronic health record data. It provides two main functions:
+**ConditionCodes** is an R package for measuring multimorbidity outcomes
+in electronic health record data. It provides two main functions:
 
-- **`fetch_codes()`** — downloads diagnostic codelists from the [HDRUK Phenotype Library](https://phenotypes.healthdatagateway.org) and prepares them for use with `measure_outcome()`
-- **`measure_outcome()`** — identifies multimorbid patients in longitudinal health data and returns the date at which each patient first met the multimorbidity definition
+- **`fetch_codes()`** — downloads diagnostic codelists from the [HDRUK
+  Phenotype Library](https://phenotypes.healthdatagateway.org) and
+  prepares them for use with `measure_outcome()`
+- **`measure_outcome()`** — identifies multimorbid patients in
+  longitudinal health data and returns the date at which each patient
+  first met the multimorbidity definition
 
 The package supports three multimorbidity definitions:
 
 | Definition | Description |
-|---|---|
+|----|----|
 | `"simple"` | Patient has ≥ *n* conditions (default: 2) |
 | `"physical_mental"` | Patient has ≥ 1 physical AND ≥ 1 mental health condition |
 | `"complex"` | Patient has ≥ 3 conditions from ≥ 3 different body systems |
 
-The package is designed for use with UK Biobank data but is compatible with
-any long-format electronic health record dataset.
+The package is designed for use with UK Biobank data but is compatible
+with any long-format electronic health record dataset.
 
 ## Installation
 
@@ -65,7 +69,9 @@ CMS_with_codes <- ConditionCodes::CMS_with_codes
 
 ### Step 2: Measure multimorbidity
 
-```{r measure}
+#### Simple multimorbidity
+
+```{r simple}
 data <- ConditionCodes::ukb_synthetic
 
 # Simple multimorbidity — 2+ conditions
@@ -87,7 +93,7 @@ The output is a wide-format data frame with one row per patient, containing:
 - `inci.*` columns — first diagnosis date per condition
 - Contributing condition columns showing which conditions defined MM
 
-### Physical-mental multimorbidity
+#### Physical-mental multimorbidity
 
 ```{r physical-mental}
 outcome_pm <- measure_outcome(
@@ -100,7 +106,7 @@ outcome_pm <- measure_outcome(
 )
 ```
 
-### Complex multimorbidity
+#### Complex multimorbidity
 
 ```{r complex}
 outcome_complex <- measure_outcome(
@@ -113,11 +119,11 @@ outcome_complex <- measure_outcome(
 )
 ```
 
-### Combining multiple outcomes
+#### Combining multiple outcomes
 
 ```{r combine}
-outcomes <- dplyr::left_join(outcome, outcome_pm,      by = "eid") |>
-            dplyr::left_join(outcome_complex,           by = "eid")
+outcomes <- dplyr::left_join(outcome,   outcome_pm,      by = "eid") |>
+            dplyr::left_join(outcome_complex,             by = "eid")
 ```
 
 ## Built-in codelists
@@ -128,7 +134,32 @@ outcomes <- dplyr::left_join(outcome, outcome_pm,      by = "eid") |>
 | `CMS_with_codes` | CMS codelist with pre-downloaded diagnostic codes |
 | `cardiometabolic` | Cardiometabolic conditions codelist |
 | `mental_health` | Mental health conditions codelist |
-| `ukb_synthetic` | Synthetic UK Biobank data for testing |
+
+## Synthetic UK Biobank data
+
+The package includes a synthetic dataset (`ukb_synthetic`) for testing and
+demonstration, modelled on the long-format diagnostic code data available in
+UK Biobank. It contains synthetic patient records with three-character ICD-10
+codes, diagnosis dates and data sources.
+
+```{r synthetic}
+data <- ConditionCodes::ukb_synthetic
+head(data)
+```
+
+The dataset has the following columns:
+
+| Column | Description |
+|---|---|
+| `eid` | Unique patient identifier |
+| `diagnostic_code` | Three-character ICD-10 code (e.g. `"I50"`) |
+| `code_type` | Coding system (`"three_char_ICD10"`) |
+| `first.dx.date` | Date of first diagnosis with this code |
+| `first.dx.source` | Data source (e.g. `"40"` = hospital inpatient, `"30"` = primary care) |
+
+This dataset is in the long format required by `measure_outcome()` and can be
+used to test the package functions before applying them to real data. It is
+modelled on the [UK Biobank Synthetic Dataset](https://biobank.ndph.ox.ac.uk/synthetic_dataset/).
 
 ## Documentation
 
@@ -137,23 +168,32 @@ Full documentation including a detailed vignette is available at:
 
 ## Notes
 
-- `fetch_codes()` requires an internet connection. The HDRUK server can be slow —
-  save your codelist locally after downloading.
-- For UK Biobank data, use `three_char_ICD10 = TRUE` in `fetch_codes()` and
-  `coding_systems = "three_char_ICD10"` in `measure_outcome()`.
+- `fetch_codes()` requires an internet connection. The HDRUK server can
+  be slow — save your codelist locally after downloading.
+- For UK Biobank data, use `three_char_ICD10 = TRUE` in `fetch_codes()`
+  and `coding_systems = "three_char_ICD10"` in `measure_outcome()`.
 - If downloads time out, increase the timeout: `options(timeout = 1200)`
 
 ## Citation
 
 If you use this package in your research, please cite:
 
-> Carr A (2024). *ConditionCodes: Measure Multimorbidity Outcomes Using Diagnostic
-> Code Lists*. R package version 0.1.0.
+> Carr A (2024). *ConditionCodes: Measure Multimorbidity Outcomes Using
+> Diagnostic Code Lists*. R package version 0.1.0.
 > <https://github.com/AlistairCarr/ConditionCodes>
 
 ## References
 
-Head A, Clegg A, Reeves D, et al. (2021). Stratification of patients with
-multimorbidity by immune function: development and validation of a Cambridge
-Multimorbidity Score. *The Lancet Regional Health - Europe*, 8.
-<https://doi.org/10.1016/j.lanepe.2021.100146>
+Payne RA, Mendonca SC, Elliott MN, Saunders CL, Edwards DA, Marshall M,
+Roland M (2020). Development and validation of the Cambridge Multimorbidity
+Score. *CMAJ*, 192(5), E107–E114.
+<https://doi.org/10.1503/cmaj.190757>
+
+Head A, Fleming K, Kypridemos C, Schofield P, Pearson-Stuttard J,
+O'Flaherty M (2021). Inequalities in incident and prevalent multimorbidity
+in England, 2004–19: a population-based, descriptive study.
+*The Lancet Healthy Longevity*, 2(8), e489–e497.
+<https://doi.org/10.1016/S2666-7568(21)00146-X>
+
+UK Biobank (2023). UK Biobank Synthetic Dataset.
+<https://biobank.ndph.ox.ac.uk/synthetic_dataset/>
