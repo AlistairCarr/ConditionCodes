@@ -145,12 +145,13 @@
 <code>inci.mm.CMS</code> — date of first multimorbidity diagnosis</li>
 <li>
 <code>inci.*</code> columns — first diagnosis date per condition</li>
-<li>Contributing condition columns showing which conditions defined MM</li>
+<li>Contributing condition columns showing which conditions contributed to the multimorbidity outcome</li>
 </ul>
 </div>
 <div class="section level4">
 <h4 id="physical-mental-multimorbidity">Physical-mental multimorbidity<a class="anchor" aria-label="anchor" href="#physical-mental-multimorbidity"></a>
 </h4>
+<p>Diagnosis of at least one physical health condition and one mental health condition.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">outcome_pm</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/measure_outcome.html">measure_outcome</a></span><span class="op">(</span></span>
 <span>  data            <span class="op">=</span> <span class="va">data</span>,</span>
@@ -164,6 +165,7 @@
 <div class="section level4">
 <h4 id="complex-multimorbidity">Complex multimorbidity<a class="anchor" aria-label="anchor" href="#complex-multimorbidity"></a>
 </h4>
+<p>Diagnosis of at least three health conditions from at least three body systems.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">outcome_complex</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/measure_outcome.html">measure_outcome</a></span><span class="op">(</span></span>
 <span>  data            <span class="op">=</span> <span class="va">data</span>,</span>
@@ -177,6 +179,7 @@
 <div class="section level4">
 <h4 id="combining-multiple-outcomes">Combining multiple outcomes<a class="anchor" aria-label="anchor" href="#combining-multiple-outcomes"></a>
 </h4>
+<p>For sensitivity analyses, multiple multimorbidity outcomes can be created and joined.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">outcomes</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="va">outcome</span>,   <span class="va">outcome_pm</span>,      by <span class="op">=</span> <span class="st">"eid"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>            <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="va">outcome_complex</span>,             by <span class="op">=</span> <span class="st">"eid"</span><span class="op">)</span></span></code></pre></div>
@@ -186,6 +189,7 @@
 <div class="section level2">
 <h2 id="built-in-codelists">Built-in codelists<a class="anchor" aria-label="anchor" href="#built-in-codelists"></a>
 </h2>
+<p>Built-in example codelists to demonstrate package functions.</p>
 <table class="table">
 <colgroup>
 <col width="26%">
@@ -212,13 +216,17 @@
 <td><code>mental_health</code></td>
 <td>Mental health conditions codelist</td>
 </tr>
+<tr>
+<td><code>constipation</code></td>
+<td>Constipation condition codelist</td>
+</tr>
 </tbody>
 </table>
 </div>
 <div class="section level2">
 <h2 id="synthetic-uk-biobank-data">Synthetic UK Biobank data<a class="anchor" aria-label="anchor" href="#synthetic-uk-biobank-data"></a>
 </h2>
-<p>The package includes a synthetic dataset (<code>ukb_synthetic</code>) for testing and demonstration, modelled on the long-format diagnostic code data available in UK Biobank. It contains synthetic patient records with three-character ICD-10 codes, diagnosis dates and data sources.</p>
+<p>Built in example dataset consisting of synthetic UK Biobank data (<code>ukb_synthetic</code>). The data is in long format and consists of codes of diagnosed conditions per patient (defined by three-character ICD-10 codes), diagnosis dates and source of diagnosis (primary care, secondary care, death certificates, cancer registry, self-report).</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu">ConditionCodes</span><span class="fu">::</span><span class="va"><a href="reference/ukb_synthetic.html">ukb_synthetic</a></span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">data</span><span class="op">)</span></span></code></pre></div>
@@ -255,12 +263,12 @@
 </tr>
 </tbody>
 </table>
-<p>This dataset is in the long format required by <code><a href="reference/measure_outcome.html">measure_outcome()</a></code> and can be used to test the package functions before applying them to real data. It is modelled on the <a href="https://biobank.ndph.ox.ac.uk/synthetic_dataset/" class="external-link">UK Biobank Synthetic Dataset</a>.</p>
+<p>This dataset is in the long format required by <code><a href="reference/measure_outcome.html">measure_outcome()</a></code> and can be used to test the package functions before applying them to real data. It is created from the <a href="https://biobank.ndph.ox.ac.uk/synthetic_dataset/" class="external-link">UK Biobank Synthetic Datasets</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="documentation">Documentation<a class="anchor" aria-label="anchor" href="#documentation"></a>
 </h2>
-<p>Full documentation including a detailed vignette is available at: <strong><a href="https://alistaircarr.github.io/ConditionCodes/" class="uri">https://alistaircarr.github.io/ConditionCodes/</a></strong></p>
+<p>Full documentation including a vignette is available at: <strong><a href="https://alistaircarr.github.io/ConditionCodes/" class="uri">https://alistaircarr.github.io/ConditionCodes/</a></strong></p>
 </div>
 <div class="section level2">
 <h2 id="notes">Notes<a class="anchor" aria-label="anchor" href="#notes"></a>
@@ -268,7 +276,7 @@
 <ul>
 <li>
 <code><a href="reference/fetch_codes.html">fetch_codes()</a></code> requires an internet connection. The HDRUK server can be slow — save your codelist locally after downloading.</li>
-<li>For UK Biobank data, use <code>three_char_ICD10 = TRUE</code> in <code><a href="reference/fetch_codes.html">fetch_codes()</a></code> and <code>coding_systems = "three_char_ICD10"</code> in <code><a href="reference/measure_outcome.html">measure_outcome()</a></code>.</li>
+<li>For UK Biobank first occurences data, use <code>three_char_ICD10 = TRUE</code> in <code><a href="reference/fetch_codes.html">fetch_codes()</a></code> and <code>coding_systems = "three_char_ICD10"</code> in <code><a href="reference/measure_outcome.html">measure_outcome()</a></code>.</li>
 <li>If downloads time out, increase the timeout: <code>options(timeout = 1200)</code>
 </li>
 </ul>
@@ -285,6 +293,8 @@
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
 <p>Payne RA, Mendonca SC, Elliott MN, Saunders CL, Edwards DA, Marshall M, Roland M (2020). Development and validation of the Cambridge Multimorbidity Score. <em>CMAJ</em>, 192(5), E107–E114. <a href="https://doi.org/10.1503/cmaj.190757" class="external-link uri">https://doi.org/10.1503/cmaj.190757</a></p>
+<p>Denaxas S, Gonzalez-Izquierdo A, Direk K, et al. (2019). UK phenomics platform for developing and validating electronic health record phenotypes: CALIBER. <em>Journal of the American Medical Informatics Association</em>, 26, 1545–1559. <a href="https://doi.org/10.1093/jamia/ocz105" class="external-link uri">https://doi.org/10.1093/jamia/ocz105</a></p>
+<p>Thayer DS, Mumtaz S, Elmessary MA, et al. (2024). Creating a next-generation phenotype library: the health data research UK Phenotype Library. <em>JAMIA Open</em>, 7. <a href="https://doi.org/10.1093/jamiaopen/ooae049" class="external-link uri">https://doi.org/10.1093/jamiaopen/ooae049</a></p>
 <p>Head A, Fleming K, Kypridemos C, Schofield P, Pearson-Stuttard J, O’Flaherty M (2021). Inequalities in incident and prevalent multimorbidity in England, 2004–19: a population-based, descriptive study. <em>The Lancet Healthy Longevity</em>, 2(8), e489–e497. <a href="https://doi.org/10.1016/S2666-7568(21)00146-X" class="external-link uri">https://doi.org/10.1016/S2666-7568(21)00146-X</a></p>
 <p>UK Biobank (2023). UK Biobank Synthetic Dataset. <a href="https://biobank.ndph.ox.ac.uk/synthetic_dataset/" class="external-link uri">https://biobank.ndph.ox.ac.uk/synthetic_dataset/</a></p>
 </div>

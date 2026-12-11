@@ -349,3 +349,12 @@ Payne RA, Mendonca SC, Elliott MN, Saunders CL, Edwards DA, Marshall M,
 Roland M (2020). Development and validation of the Cambridge
 Multimorbidity Score. *CMAJ*, 192(5), E107–E114.
 <https://doi.org/10.1503/cmaj.190757>
+
+Denaxas S, Gonzalez-Izquierdo A, Direk K, et al. (2019). UK phenomics
+platform for developing and validating electronic health record
+phenotypes: CALIBER. *Journal of the American Medical Informatics
+Association*, 26, 1545–1559. <https://doi.org/10.1093/jamia/ocz105>
+
+Thayer DS, Mumtaz S, Elmessary MA, et al. (2024). Creating a
+next-generation phenotype library: the health data research UK Phenotype
+Library. *JAMIA Open*, 7. <https://doi.org/10.1093/jamiaopen/ooae049>

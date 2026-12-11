@@ -71,6 +71,19 @@ the function: `options(timeout = 1200)`. The function automatically sets
 a 10-minute timeout internally, restoring your original setting
 afterwards.
 
+## References
+
+Thayer DS, Mumtaz S, Elmessary MA, et al. (2024). Creating a
+next-generation phenotype library: the health data research UK Phenotype
+Library. *JAMIA Open*, 7.
+[doi:10.1093/jamiaopen/ooae049](https://doi.org/10.1093/jamiaopen/ooae049)
+
+Denaxas S, Gonzalez-Izquierdo A, Direk K, et al. (2019). UK phenomics
+platform for developing and validating electronic health record
+phenotypes: CALIBER. *Journal of the American Medical Informatics
+Association*, 26, 1545–1559.
+[doi:10.1093/jamia/ocz105](https://doi.org/10.1093/jamia/ocz105)
+
 ## Examples
 
 ``` r
