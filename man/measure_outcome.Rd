@@ -2,15 +2,16 @@
 % Please edit documentation in R/measure_outcome.R
 \name{measure_outcome}
 \alias{measure_outcome}
-\title{A function to calculate multimorbidity or single condition outcomes}
+\title{Measure multimorbidity and single condition outcomes}
 \usage{
 measure_outcome(
   data,
   condition_list,
   mm_outcome_name,
-  condition_threshold,
-  coding_systems,
-  patient_ID,
+  mm_type = "simple",
+  condition_threshold = NULL,
+  coding_systems = NULL,
+  patient_ID = "eid",
   by_phenotype = FALSE,
   contributing_conditions = TRUE,
   condition_diagnoses = TRUE,
@@ -18,26 +19,111 @@ measure_outcome(
 )
 }
 \arguments{
-\item{data}{Health data in long format consisting of}
+\item{data}{A data frame in long format, with one row per diagnostic code
+per patient. Must contain columns for the patient identifier, a diagnostic
+code column, a date column (\code{first.dx.date}), and a data source column
+(\code{first.dx.source}).}
 
-\item{condition_list}{Codelist dataset consisting of phenotype names, as written in the HDRUK Library, and the URL for each phenotype.Condition categories can consist of multiple phenotypes, but each phenotype must be on a seperate row.}
+\item{condition_list}{A data frame codelist with one row per phenotype.
+Must contain columns: \code{Condition_category}, \code{Dx} (condition abbreviation),
+\code{phenotype_name}, and one or more columns containing diagnostic codes
+(e.g. \code{three_char_ICD10}, \code{Read codes v2}). For \code{mm_type = "physical_mental"},
+must also contain a \code{Physical_mental} column with values \code{"physical"} or
+\code{"mental"}. For \code{mm_type = "complex"}, must also contain a \code{Body_system}
+column.}
 
-\item{mm_outcome_name}{Variable name for multimorbidity outcome. E.g. "CMS", "cardiometabolic".}
+\item{mm_outcome_name}{A character string used as the suffix for output column names.
+For example, \code{"CMS"} produces columns \code{mm.CMS} and \code{inci.mm.CMS}.
+Defaults to the value of \code{mm_type} if not supplied.}
 
-\item{condition_threshold}{Threshold of conditions at which multimorbidity is defined}
+\item{mm_type}{The multimorbidity definition to use. One of:
+\itemize{
+\item \code{"simple"} (default) — patient has at least \code{condition_threshold} conditions diagnosed.
+\item \code{"physical_mental"} — patient has at least one physical AND one mental health condition.
+\item \code{"complex"} — patient has at least three conditions from at least three different body systems.
+}}
 
-\item{coding_systems}{Which coding systems to select to measure multimorbidity. Deafault is all. If selecting multiple use c("three_char_IC10", "Read covdes v2" ) format.}
+\item{condition_threshold}{Integer. The number of conditions required to define
+multimorbidity. Only used when \code{mm_type = "simple"}. Defaults to \code{2}
+with a warning if not supplied. Ignored for \code{"physical_mental"} (fixed at 2)
+and \code{"complex"} (fixed at 3).}
 
-\item{patient_ID}{Name of unique study pariticpant identified. Default is "eid".}
+\item{coding_systems}{Character vector of coding system column names to use when
+matching diagnostic codes. For example, \code{c("three_char_ICD10", "Read codes v2")}.
+Set to \code{NULL} (default) or \code{"all"} to use all available coding system columns.}
 
-\item{by_phenotype}{If set to TRUE, calculates the first occurence of each phenotype rather diagnosis of any phenotype belonging to that condition category.}
+\item{patient_ID}{Character string. The name of the column in \code{data} that
+uniquely identifies each patient. Default is \code{"eid"}.}
 
-\item{contributing_conditions}{IF set to TRUE (default), see the ordering of the contributing conditions used to define multimorbidity. May want to set to false if looking at multiple multimrobidity outcomes.}
+\item{by_phenotype}{Logical. If \code{FALSE} (default), multiple phenotypes belonging
+to the same condition category (\code{Dx}) are collapsed into a single condition,
+and the earliest diagnosis date across all phenotypes is used. If \code{TRUE},
+each phenotype is treated as a separate condition.}
 
-\item{condition_diagnoses}{If set to TRUE (default), see all the conditions diagnosed in an individual. May want to set to false if examining multiple multimorbidity outcomes.}
+\item{contributing_conditions}{Logical. If \code{TRUE} (default), the output includes
+columns showing which conditions contributed to the multimorbidity diagnosis and when.
+Set to \code{FALSE} for a more compact output, useful when combining multiple MM outcomes.}
 
-\item{condition_count}{If set to TRUE (default), show a variable of the total number of conditions diagnosed. May want to set to false if examining multiple multimorbidity diagnoses.}
+\item{condition_diagnoses}{Logical. If \code{TRUE} (default), the output includes
+\code{inci.*} and \code{dx.source.*} columns showing the first diagnosis date and
+data source for every condition in the codelist. Set to \code{FALSE} to remove these.}
+
+\item{condition_count}{Logical. If \code{TRUE} (default), the output includes a
+\code{condition_count} column showing the total number of conditions each patient
+has been diagnosed with. Set to \code{FALSE} to remove this column.}
+}
+\value{
+A data frame with one row per patient containing:
+\itemize{
+\item Patient identifier column.
+\item \code{inci.*} columns — first diagnosis date per condition (if \code{condition_diagnoses = TRUE}).
+\item \code{dx.source.*} columns — data source of first diagnosis per condition (if \code{condition_diagnoses = TRUE}).
+\item \code{condition_count} — total number of conditions diagnosed (if \code{condition_count = TRUE}).
+\item \code{mm.*} — multimorbidity status (1 = meets definition, 0 = does not).
+\item \code{inci.mm.*} — date at which the patient first met the MM definition.
+\item Contributing condition columns (if \code{contributing_conditions = TRUE}):
+for \code{"simple"}, ranked columns (\code{inci.first_con}, \code{first_con.dx}, etc.);
+for \code{"physical_mental"}, first physical and first mental condition columns;
+for \code{"complex"}, list-variable columns (\code{body_systems_diagnosed},
+\code{complex_dx}, \code{complex_dx_dates}, \code{complex_dx_sources},
+\code{n_body_systems_diagnosed}).
+}
 }
 \description{
-This function allows you to measure a health outcome from a table of diagnostic codes
+Calculates multimorbidity outcomes from longitudinal diagnostic code data.
+Supports three multimorbidity definitions: simple (threshold number of conditions),
+physical-mental (at least one physical and one mental health condition), and
+complex (three or more conditions from three or more different body systems).
+}
+\examples{
+\dontrun{
+# Simple multimorbidity (2+ conditions)
+result <- measure_outcome(
+  data            = health_data,
+  condition_list  = CMS_codelist,
+  mm_outcome_name = "CMS",
+  mm_type         = "simple",
+  condition_threshold = 2,
+  patient_ID      = "eid"
+)
+
+# Physical-mental multimorbidity
+result <- measure_outcome(
+  data            = health_data,
+  condition_list  = CMS_codelist,
+  mm_outcome_name = "phys_ment_MM",
+  mm_type         = "physical_mental",
+  patient_ID      = "eid"
+)
+
+# Complex multimorbidity (3+ conditions, 3+ body systems)
+result <- measure_outcome(
+  data            = health_data,
+  condition_list  = CMS_codelist,
+  mm_outcome_name = "complex_MM",
+  mm_type         = "complex",
+  patient_ID      = "eid"
+)
+}
+
 }

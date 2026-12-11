@@ -1,23 +1,33 @@
 Package: ConditionCodes
 Type: Package
-Title: Create Condition Code Lists from the HDRUK Phenotype Library
-Version: 0.0.6
+Title: Measure Multimorbidity Outcomes using Diagnostic Code Lists
+Version: 0.1.0
 Authors@R: 
     person("Alistair", "Carr", , "alistair.carr@glasgow.ac.uk", role = c("aut", "cre"))
-Description: Creates lists of condition diagnostic codes based on condition phenotypes in the HDRUK Phenotype Library.
+Description: Provides tools to build condition-specific diagnostic code lists from 
+    the HDRUK Phenotype Library <https://phenotypes.healthdatagateway.org> and to 
+    measure multimorbidity outcomes in longitudinal electronic health record data. 
+    Supports three multimorbidity definitions: simple (threshold number of conditions), 
+    physical-mental (at least one physical and one mental health condition), and complex 
+    (three or more conditions from three or more body systems). Designed for use with 
+    UK Biobank data but compatible with any long-format electronic health record dataset.
 License: MIT + file LICENSE
 Encoding: UTF-8
 LazyData: true
 Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.1.1.9000
-Imports: 
-    dplyr,
-    readr,
-    stringr,
-    tidyr,
-    purrr,
-    rlang
-Depends: 
-    R (>= 4.1.0)
 URL: https://github.com/AlistairCarr/ConditionCodes
 BugReports: https://github.com/AlistairCarr/ConditionCodes/issues
+Depends: 
+    R (>= 4.1.0)
+Imports: 
+    dplyr,
+    purrr,
+    readr,
+    rlang,
+    stringr,
+    tidyr
+Suggests:
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr

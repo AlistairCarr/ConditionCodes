@@ -8,20 +8,27 @@ importFrom(dplyr,
   any_of,
   arrange,
   c_across,
+  case_when,
   contains,
+  distinct,
   everything,
   filter,
   group_by,
   if_else,
   left_join,
   mutate,
+  n_distinct,
   relocate,
+  rename_with,
   select,
   slice,
+  slice_min,
   starts_with,
-  summarise
+  summarise,
+  ungroup
 )
 importFrom(purrr,
+  compact,
   discard,
   map,
   reduce
@@ -34,8 +41,15 @@ importFrom(stats,
 )
 importFrom(stringr,
   str_detect,
+  str_ends,
+  str_remove,
   str_replace,
+  str_replace_all,
   str_split,
   str_trim
 )
-importFrom(tidyr,pivot_longer)
+importFrom(tidyr,
+  pivot_longer,
+  pivot_wider,
+  replace_na
+)
