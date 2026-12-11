@@ -82,8 +82,13 @@ The following classification decisions were made:
 
 ## References
 
-Head A, Clegg A, Reeves D, et al. (2021). Stratification of patients
-with multimorbidity by immune function: development and validation of a
-Cambridge Multimorbidity Score. *The Lancet Regional Health - Europe*,
-8.
-[doi:10.1016/j.lanepe.2021.100146](https://doi.org/10.1016/j.lanepe.2021.100146)
+Payne RA, Mendonca SC, Elliott MN, Saunders CL, Edwards DA, Marshall M,
+Roland M (2020). Development and validation of the Cambridge
+Multimorbidity Score. *CMAJ*, 192(5), E107–E114.
+[doi:10.1503/cmaj.190757](https://doi.org/10.1503/cmaj.190757)
+
+Head A, Fleming K, Kypridemos C, Schofield P, Pearson-Stuttard J,
+O'Flaherty M (2021). Inequalities in incident and prevalent
+multimorbidity in England, 2004–19: a population-based, descriptive
+study. *The Lancet Healthy Longevity*, 2(8), e489–e497.
+[doi:10.1016/S2666-7568(21)00146-X](https://doi.org/10.1016/S2666-7568%2821%2900146-X)

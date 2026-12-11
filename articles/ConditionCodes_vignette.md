@@ -37,7 +37,7 @@ several built-in codelists that are already formatted correctly:
 
 | Codelist | Description |
 |----|----|
-| [`ConditionCodes::CMS`](https://alistaircarr.github.io/ConditionCodes/reference/CMS.md) | 20-condition Comprehensive Multimorbidity Score |
+| [`ConditionCodes::CMS`](https://alistaircarr.github.io/ConditionCodes/reference/CMS.md) | 20-condition Cambridge Multimorbidity Score |
 | [`ConditionCodes::cardiometabolic`](https://alistaircarr.github.io/ConditionCodes/reference/cardiometabolic.md) | Cardiometabolic conditions only |
 | [`ConditionCodes::mental_health`](https://alistaircarr.github.io/ConditionCodes/reference/mental_health.md) | Mental health conditions |
 
@@ -342,3 +342,10 @@ outcome_phenotypes <- measure_outcome(
   [`measure_outcome()`](https://alistaircarr.github.io/ConditionCodes/reference/measure_outcome.md).
 - You can use any codelist — it doesn’t have to come from the built-in
   codelists. Any data frame with the required columns will work.
+
+## References
+
+Payne RA, Mendonca SC, Elliott MN, Saunders CL, Edwards DA, Marshall M,
+Roland M (2020). Development and validation of the Cambridge
+Multimorbidity Score. *CMAJ*, 192(5), E107–E114.
+<https://doi.org/10.1503/cmaj.190757>

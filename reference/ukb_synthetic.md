@@ -42,8 +42,8 @@ A data frame with the following columns:
 
 ## Source
 
-Synthetic dataset generated for demonstration purposes, modelled on UK
-Biobank data structure
+Synthetic dataset generated for demonstration purposes, created from the
+UK Biobank synthetic datasets
 <https://biobank.ndph.ox.ac.uk/synthetic_dataset/>
 
 ## Details
