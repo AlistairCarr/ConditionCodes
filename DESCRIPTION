@@ -16,7 +16,7 @@ Encoding: UTF-8
 LazyData: true
 Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.1.1.9000
-URL: https://github.com/AlistairCarr/ConditionCodes
+URL: https://github.com/AlistairCarr/ConditionCodes, https://alistaircarr.github.io/ConditionCodes/
 BugReports: https://github.com/AlistairCarr/ConditionCodes/issues
 Depends: 
     R (>= 4.1.0)
